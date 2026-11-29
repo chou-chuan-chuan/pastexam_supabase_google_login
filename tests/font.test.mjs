@@ -25,7 +25,7 @@ test("loads the versioned supplemental webfont first and manifests French, Germa
   ]);
   const manifest = JSON.parse(manifestText);
   assert.match(css, /font-family:\s*"QuanFangwei Supplement Web"/);
-  assert.equal(manifest.derived_font.version, "1.047");
+  assert.equal(manifest.derived_font.version, "1.048");
   // Version the font URLs so cached clients receive the new coverage.
   assert.ok(css.includes(`QuanFangweiSupplementScript-Regular.woff2?v=${manifest.derived_font.version}`));
   assert.ok(css.includes(`QuanFangweiSupplementScript-Regular.ttf?v=${manifest.derived_font.version}`));

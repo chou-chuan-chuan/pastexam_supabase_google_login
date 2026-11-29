@@ -5,12 +5,13 @@ from io import BytesIO
 
 from fontTools.ttLib import TTFont
 
-from verify_han_you import REL, ROOT, release_1046
+from verify_han_you import release_1046
+from verify_simulator_symbols import release_1047
 
 
 def verify(extension):
     old = TTFont(BytesIO(release_1046(extension)), recalcBBoxes=False)
-    new = TTFont(ROOT / (REL + extension), recalcBBoxes=False)
+    new = TTFont(BytesIO(release_1047(extension)), recalcBBoxes=False)
     order = old.getGlyphOrder()
     assert new.getGlyphOrder() == order
     cmap = old.getBestCmap()
