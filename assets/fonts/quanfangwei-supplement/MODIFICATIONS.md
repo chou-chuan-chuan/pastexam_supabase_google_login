@@ -7,8 +7,9 @@
 - 原始授權：SIL Open Font License 1.1
 - Reserved Font Name：原字型保留名稱「辰宇落雁」與「Chenyuluoyan」未用作衍生 Family Name
 - 修改者：`pastexam_supabase_google_login` 專案維護者（衍生版維護者，不是原字型作者）
-- 修改日期：2026-11-29
-- 版本：Version 1.048
+- 修改日期：2026-11-30
+- 版本：Version 1.049
+- French IPA (1.049): 新增 ɑ、ɲ 與連音符 ‿，為 ɑ̃、ɛ̃、ɔ̃、œ̃ 加入鼻化符號定位。
 - Formula symbols (1.048): redraw U+221A with a horizontal join for typeset radicals, add native subscript j/k/p and the solar sign using the existing handwritten outlines.
 - Fullwidth square brackets（Version 1.047）：將 U+FF3B／U+FF3D 原輪廓縮至 82%，微抬並置入與全形小括號同寬的字格；兩側保留空間。ASCII 中括號和全形小括號不變。
 - 憂 stray control（Version 1.046）：移除 U+6182 輪廓中伸出字格的單一貝茲控制點，消除多餘斜線；保留其餘輪廓座標、字距與垂直原點。
