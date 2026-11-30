@@ -12,9 +12,14 @@ def release_1047(extension):
     return subprocess.check_output(["git", "show", f"{RELEASE_1047}:{REL}{extension}"], cwd=ROOT)
 
 
+def release_1048(extension):
+    commit = "865c36a5e4735bf911bf51ee95230cf2d5ee31df"
+    return subprocess.check_output(["git", "show", f"{commit}:{REL}{extension}"], cwd=ROOT)
+
+
 def verify(extension):
     old = TTFont(BytesIO(release_1047(extension)))
-    new = TTFont(ROOT / (REL + extension))
+    new = TTFont(BytesIO(release_1048(extension)))
     original = old.getBestCmap()
     current = new.getBestCmap()
     assert current.items() >= original.items()

@@ -60,11 +60,11 @@ SUBFAMILY = "Regular"
 FULL_EN = f"{FAMILY_EN} {SUBFAMILY}"
 FULL_ZH = f"{FAMILY_ZH} {SUBFAMILY}"
 POSTSCRIPT_NAME = "QuanFangweiSupplementScript-Regular"
-VERSION = "1.048"
-BUILD_DATE = "2026-11-29"
-UNIQUE_ID = f"{VERSION};QFW;{POSTSCRIPT_NAME};20261129"
+VERSION = "1.049"
+BUILD_DATE = "2026-11-30"
+UNIQUE_ID = f"{VERSION};QFW;{POSTSCRIPT_NAME};20261130"
 MAC_EPOCH = datetime(1904, 1, 1, tzinfo=timezone.utc)
-BUILD_TIMESTAMP = int((datetime(2026, 11, 25, tzinfo=timezone.utc) - MAC_EPOCH).total_seconds())
+BUILD_TIMESTAMP = int((datetime(2026, 11, 30, tzinfo=timezone.utc) - MAC_EPOCH).total_seconds())
 
 # These anchors reproduce the existing Ccedilla component transform exactly.
 # The cedilla top-center (95, 91) attaches to C at (221, 91), yielding the
@@ -539,6 +539,7 @@ def write_modifications() -> None:
 - 修改者：`pastexam_supabase_google_login` 專案維護者（衍生版維護者，不是原字型作者）
 - 修改日期：{BUILD_DATE}
 - 版本：Version {VERSION}
+- French IPA (1.049): 新增 ɑ、ɲ 與連音符 ‿，為 ɑ̃、ɛ̃、ɔ̃、œ̃ 加入鼻化符號定位。
 - Formula symbols (1.048): redraw U+221A with a horizontal join for typeset radicals, add native subscript j/k/p and the solar sign using the existing handwritten outlines.
 - Fullwidth square brackets（Version 1.047）：將 U+FF3B／U+FF3D 原輪廓縮至 82%，微抬並置入與全形小括號同寬的字格；兩側保留空間。ASCII 中括號和全形小括號不變。
 - 憂 stray control（Version 1.046）：移除 U+6182 輪廓中伸出字格的單一貝茲控制點，消除多餘斜線；保留其餘輪廓座標、字距與垂直原點。
@@ -672,6 +673,8 @@ def main() -> int:
         refine_fullwidth_square_brackets(font)
         from build_simulator_symbols import build_simulator_symbols
         build_simulator_symbols(font)
+        from french_ipa import build_french_ipa
+        build_french_ipa(font)
         set_name_records(font)
         remove_truetype_hinting(font)
         font["head"].fontRevision = float(VERSION)
