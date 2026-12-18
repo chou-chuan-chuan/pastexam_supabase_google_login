@@ -650,7 +650,7 @@ def verify() -> list[str]:
         "adieresis", "odieresis", "udieresis", "germandbls", "OE", "oe", "uni1E9E", "guillemotleft", "guillemotright",
         ttf_cmap[0xFF3B], ttf_cmap[0xFF3D],
     )
-    compared_glyphs += tuple(ttf_cmap[ord(c)] for c in "√ⱼₖₚ☉")
+    compared_glyphs += tuple(ttf_cmap[ord(c)] for c in "√ⱼₖₚ☉吿❖")
     for glyph_name in compared_glyphs:
         require(bounds(ttf, glyph_name) == bounds(woff2, glyph_name), f"WOFF2 bounds differ from TTF for {glyph_name}")
         require(ttf["hmtx"].metrics[glyph_name] == woff2["hmtx"].metrics[glyph_name], f"WOFF2 metrics differ from TTF for {glyph_name}")
@@ -661,7 +661,7 @@ def verify() -> list[str]:
     source_order = source.getGlyphOrder()
     ttf_order = ttf.getGlyphOrder()
     require(ttf_order[: len(source_order)] == source_order, "Original glyph order or glyph set was altered")
-    require(len(ttf_order) == len(source_order) + 290, "Derived glyph count did not increase by exactly 290 (three French symbols, four simulator symbols, inverted exclamation plus turned h, 19 basic IPA, 45 quantum symbols, two French guillemets, two script-sized mark variants, the scoped 踊 copy, and the unmapped ど base helper)")
+    require(len(ttf_order) == len(source_order) + 292, "Derived glyph count did not increase by exactly 292 (吿 and ❖, three French symbols, four simulator symbols, inverted exclamation plus turned h, 19 basic IPA, 45 quantum symbols, two French guillemets, two script-sized mark variants, the scoped 踊 copy, and the unmapped ど base helper)")
     require(ttf_order == woff2.getGlyphOrder(), "WOFF2 glyph order differs from TTF")
 
     source_lookups = source["GPOS"].table.LookupList.Lookup
