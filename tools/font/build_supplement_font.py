@@ -9,6 +9,7 @@ import math
 import sys
 import traceback
 import unicodedata
+from copy import deepcopy
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -60,11 +61,11 @@ SUBFAMILY = "Regular"
 FULL_EN = f"{FAMILY_EN} {SUBFAMILY}"
 FULL_ZH = f"{FAMILY_ZH} {SUBFAMILY}"
 POSTSCRIPT_NAME = "QuanFangweiSupplementScript-Regular"
-VERSION = "1.049"
-BUILD_DATE = "2026-11-30"
-UNIQUE_ID = f"{VERSION};QFW;{POSTSCRIPT_NAME};20261130"
+VERSION = "1.051"
+BUILD_DATE = "2026-12-18"
+UNIQUE_ID = f"{VERSION};QFW;{POSTSCRIPT_NAME};20261218"
 MAC_EPOCH = datetime(1904, 1, 1, tzinfo=timezone.utc)
-BUILD_TIMESTAMP = int((datetime(2026, 11, 30, tzinfo=timezone.utc) - MAC_EPOCH).total_seconds())
+BUILD_TIMESTAMP = int((datetime(2026, 12, 18, tzinfo=timezone.utc) - MAC_EPOCH).total_seconds())
 
 # These anchors reproduce the existing Ccedilla component transform exactly.
 # The cedilla top-center (95, 91) attaches to C at (221, 91), yielding the
@@ -171,6 +172,35 @@ def add_unicode_mapping(font: TTFont, codepoint: int, glyph_name: str) -> None:
             mapped += 1
     if not mapped:
         fail(f"No Unicode cmap subtable accepted U+{codepoint:04X}")
+
+
+def build_gao_floret(font: TTFont) -> None:
+    cmap = font.getBestCmap()
+    if 0x543F in cmap or 0x2756 in cmap:
+        fail("Review existing mappings for 吿 or ❖ before adding them")
+
+    # Preserve the input character while drawing the same unjoined strokes as 告.
+    gao = cmap[0x544A]
+    glyf = font["glyf"]
+    install_glyph(font, "uni543F", deepcopy(glyf[gao]), *font["hmtx"][gao], gao)
+    add_unicode_mapping(font, 0x543F, "uni543F")
+
+    # Fit four copies of the handwritten ◆ into 211 x 224 boxes around (311, 358).
+    diamond = cmap[0x25C6]
+    source = glyf[diamond]
+    sx = 211 / (source.xMax - source.xMin)
+    sy = 224 / (source.yMax - source.yMin)
+    cx = (source.xMin + source.xMax) / 2
+    cy = (source.yMin + source.yMax) / 2
+    pen = TTGlyphPen(None)
+    for x, y in [(311, 514), (467, 358), (311, 202), (155, 358)]:
+        transform = Transform(sx, 0, 0, sy, x - sx * cx, y - sy * cy)
+        source.draw(TransformPen(pen, transform), glyf)
+    floret = pen.glyph()
+    floret.recalcBounds(glyf)
+    install_glyph(font, "uni2756", floret, 622, floret.xMin, diamond)
+    font["vmtx"]["uni2756"] = (1024, 819 - floret.yMax)
+    add_unicode_mapping(font, 0x2756, "uni2756")
 
 
 def build_questiondown(font: TTFont) -> None:
@@ -539,6 +569,7 @@ def write_modifications() -> None:
 - 修改者：`pastexam_supabase_google_login` 專案維護者（衍生版維護者，不是原字型作者）
 - 修改日期：{BUILD_DATE}
 - 版本：Version {VERSION}
+- 1.051 新增「吿」（U+543F）與「❖」（U+2756）。「吿」沿用「告」的輪廓與字距，保留獨立編碼。「❖」由四個縮小的「◆」組成。
 - French IPA (1.049): 新增 ɑ、ɲ 與連音符 ‿，為 ɑ̃、ɛ̃、ɔ̃、œ̃ 加入鼻化符號定位。
 - Formula symbols (1.048): redraw U+221A with a horizontal join for typeset radicals, add native subscript j/k/p and the solar sign using the existing handwritten outlines.
 - Fullwidth square brackets（Version 1.047）：將 U+FF3B／U+FF3D 原輪廓縮至 82%，微抬並置入與全形小括號同寬的字格；兩側保留空間。ASCII 中括號和全形小括號不變。
@@ -675,6 +706,7 @@ def main() -> int:
         build_simulator_symbols(font)
         from french_ipa import build_french_ipa
         build_french_ipa(font)
+        build_gao_floret(font)
         set_name_records(font)
         remove_truetype_hinting(font)
         font["head"].fontRevision = float(VERSION)

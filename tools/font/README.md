@@ -102,7 +102,11 @@ python tools/font/verify_note_annotation_layout.py /path/to/quantum_notes/full_l
 
 The Fourier clarification is placed to the right of the integral and its blue explanatory sentence, using a 315-unit column at a smaller 15-unit size (previously 19). Its real wrapped height is reserved before the Gaussian example begins; the prose and math remain unchanged. The clarification states: with the negative-exponent forward convention, `g(k)` is the Fourier transform of `f(x)` with the lecture's `1/(2π)` normalization; the displayed positive-exponent integral reconstructs `f(x)` as the inverse transform. `ANNOTATION_COLOR` in the shared annotation module controls both annotation prose and math; ordinary blue explanations retain their color.
 
-## Current output: Version 1.049 — French IPA
+## Current output 1.051 — 吿 and ❖
+
+The new U+543F has its own mapping with the same outline and metrics as U+544A. Four scaled copies of the original ◆ form U+2756. See the [specimen](proofs/quanfangwei-gao-floret.png) and [verification notes](reports/gao-floret.md).
+
+## Version 1.049 — French IPA
 
 [Coverage, shaping checks and specimen](reports/french-ipa.md).
 

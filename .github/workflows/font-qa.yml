@@ -30,6 +30,7 @@ jobs:
       - run: python tools/font/verify_square_brackets.py
       - run: python tools/font/verify_simulator_symbols.py
       - run: python tools/font/verify_french_ipa.py
+      - run: python tools/font/verify_gao_floret.py
       - name: Verify reproducible release artifacts
         run: |
           python tools/font/build_supplement_font.py

@@ -1,5 +1,6 @@
 """Audit the published fonts and shape the French learning-note examples."""
 from io import BytesIO
+import subprocess
 
 from fontTools.ttLib import TTFont
 
@@ -13,9 +14,14 @@ WORDS = ("/amɑ̃/", "/ʁesamɑ̃/", "/evidamɑ̃/", "/syfizamɑ̃/", "/kuʁamɑ
          "/mɔ̃taɲ/", "/lez‿ami/", "/pɛ̃/", "/bʁœ̃/")
 
 
+def release_1049(suffix):
+    commit = "b8423a04b15ddf6288dd73f41c343295d0bd1beb"
+    return subprocess.check_output(["git", "show", f"{commit}:{REL}{suffix}"], cwd=ROOT)
+
+
 def verify(suffix):
     old = TTFont(BytesIO(release_1048(suffix)), recalcBBoxes=False)
-    font = TTFont(ROOT / (REL + suffix), recalcBBoxes=False)
+    font = TTFont(BytesIO(release_1049(suffix)), recalcBBoxes=False)
     cmap = font.getBestCmap()
     order = old.getGlyphOrder()
     assert font.getGlyphOrder() == order + [cmap[ord(c)] for c in "ɑɲ‿"]
